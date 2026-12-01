@@ -9,10 +9,10 @@ Halaman: https://indra23hasira.github.io/Radar-Crypto/
 Membantu memutuskan kapan dan lewat jalur mana USDT ditukar:
 
 - **Jalur A**: jual ke IDR di Tokocrypto (fee jual + biaya tarik Rp10.000)
-- **Jalur B**: P2P Binance ke USD (WingMoney)
+- **Jalur B**: P2P Binance ke USD
 
 Isi halaman: zona harga USDT/IDR (persentil 30 & 90 hari), premium lokal (USDT/IDR vs USD/IDR),
-harga P2P Wing, kalkulator jalur A vs B, dan grafik.
+harga P2P USD, kalkulator jalur A vs B, dan grafik.
 
 Data diambil tiap jam oleh GitHub Actions (`.github/workflows/usdt-hourly.yml` → `scripts/radar_usdt.py`)
 dan disimpan di `data/`. Sumber: Indodax (acuan USDT/IDR, karena API Tokocrypto diblokir untuk server luar

@@ -28,6 +28,7 @@ h1{font-size:20px;margin:0}
 .bar{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blu),var(--amb),var(--grn));margin:8px 0 4px}
 .bar i{position:absolute;top:-4px;width:4px;height:16px;background:var(--txt);border-radius:2px;transform:translateX(-50%)}
 .row{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.row{flex-wrap:wrap}.row span:nth-child(2){order:-1;width:100%;font-size:14px;font-weight:600;color:var(--txt);margin-bottom:2px}
 h2{font-size:15px;margin:0 0 10px}
 label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
 input{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
@@ -62,7 +63,7 @@ a{color:var(--blu)}
 
   <div id="app">
     <div class="card zone" id="zone">
-      <div class="zlbl">Zona USDT/IDR (90 hari)</div>
+      <div class="zlbl">Zona USDT/IDR (3 bulan)</div>
       <div class="zname" id="zname">–</div>
       <div id="ztxt" class="s"></div>
     </div>
@@ -72,16 +73,17 @@ a{color:var(--blu)}
         <div><div class="k">USDT/IDR (Indodax, harga jual)</div><div class="v" id="bid">–</div><div class="s" id="hl">–</div></div>
         <div><div class="k">USD/IDR pasar</div><div class="v" id="fx">–</div><div class="s" id="fxsrc">–</div></div>
         <div><div class="k">Premium lokal</div><div class="v" id="prem">–</div><div class="s" id="premp">–</div></div>
-        <div><div class="k">P2P Binance → USD Wing</div><div class="v" id="p2p">–</div><div class="s" id="p2pn">–</div></div>
+        <div><div class="k">P2P Binance → USD</div><div class="v" id="p2p">–</div><div class="s" id="p2pn">–</div></div>
       </div>
     </div>
 
     <div class="card">
-      <h2>Posisi harga sekarang</h2>
-      <div class="k">vs 30 hari terakhir</div>
+      <h2>Harga sekarang mahal atau murah?</h2>
+      <div class="s" style="margin-bottom:10px">Penanda putih = harga sekarang. Makin ke kanan makin mahal — makin bagus untuk menjual USDT.</div>
+      <div class="k">Dibanding 30 hari terakhir</div>
       <div class="bar"><i id="m30"></i></div>
       <div class="row"><span id="lo30">–</span><span id="p30">–</span><span id="hi30">–</span></div>
-      <div class="k" style="margin-top:12px">vs 90 hari terakhir</div>
+      <div class="k" style="margin-top:12px">Dibanding 3 bulan terakhir</div>
       <div class="bar"><i id="m90"></i></div>
       <div class="row"><span id="lo90">–</span><span id="p90">–</span><span id="hi90">–</span></div>
     </div>
@@ -94,7 +96,7 @@ a{color:var(--blu)}
         <div><label>Biaya tarik (Rp)</label><input id="wd" type="number" inputmode="numeric" value="10000"></div>
       </div>
       <div class="route" id="rA"><div><b>A</b> · Jual ke IDR (Tokocrypto)<div class="s">harga Indodax sebagai acuan</div></div><div class="rv" id="vA">–</div></div>
-      <div class="route" id="rB"><div><b>B</b> · P2P ke USD Wing<div class="s">dinilai ke rupiah dengan kurs pasar</div></div><div class="rv" id="vB">–</div></div>
+      <div class="route" id="rB"><div><b>B</b> · P2P Binance ke USD<div class="s">dinilai ke rupiah dengan kurs pasar</div></div><div class="rv" id="vB">–</div></div>
       <div class="verdict" id="verdict">–</div>
       <div class="s" id="minamt" style="margin-top:8px"></div>
     </div>
@@ -111,7 +113,7 @@ a{color:var(--blu)}
     <div class="card note">
       <h2>Cara baca</h2>
       <ul>
-        <li><b>Zona ATAS</b> (harga lebih tinggi dari ≥80% hari dalam 90 hari): waktu bagus tukar <i>sebagian</i> ke IDR. <b>BAWAH</b>: tahan, atau pilih jalur USD Wing.</li>
+        <li><b>Zona ATAS</b> (harga lebih mahal dari 80% waktu dalam 3 bulan): waktu bagus tukar <i>sebagian</i> ke IDR. <b>BAWAH</b>: tahan, atau pilih jalur USD.</li>
         <li><b>Premium lokal</b> naik kalau pasar crypto ramai (USDT di Indonesia jadi lebih mahal dari dolar resmi). Premium tinggi biasanya cepat turun lagi — kalau mau jual ke IDR, momen premium tinggi yang paling menguntungkan.</li>
         <li><b>Jalur B</b>: harga P2P bisa di atas $1 per USDT. Nilainya dibandingkan ke rupiah supaya setara dengan jalur A.</li>
         <li>Data diperbarui otomatis tiap jam. Alert Telegram dikirim saat masuk zona atas, saat premium ≥1,5%, dan ringkasan tiap Senin.</li>
@@ -149,13 +151,13 @@ function render(){
   $('fxsrc').textContent='sumber: '+L.usdidr_src;
   $('prem').textContent=(L.premium_pct>=0?'+':'')+num(L.premium_pct,2)+'%';
   $('prem').style.color=L.premium_pct>=1.5?'var(--grn)':'';
-  $('premp').textContent=L.premium_pct90!=null?'persentil 90h: '+L.premium_pct90:'';
+  $('premp').textContent=L.premium_pct90!=null?'lebih tinggi dari '+L.premium_pct90+'% hari (3 bulan)':'';
   if(L.p2p_wing){$('p2p').textContent='$'+num(L.p2p_wing.typical,3);$('p2pn').textContent='terbaik $'+num(L.p2p_wing.best,3)+' · '+L.p2p_wing.n+' iklan'}
   else{$('p2p').textContent='–';$('p2pn').textContent='data P2P tidak tersedia'}
   mark('m30',L.pct30);mark('m90',L.pct90);
-  if(L.range30){$('lo30').textContent=num(L.range30[0]);$('hi30').textContent=num(L.range30[1])}
-  if(L.range90){$('lo90').textContent=num(L.range90[0]);$('hi90').textContent=num(L.range90[1])}
-  $('p30').textContent='persentil '+L.pct30;$('p90').textContent='persentil '+L.pct90;
+  if(L.range30){$('lo30').textContent='termurah '+num(L.range30[0]);$('hi30').textContent='termahal '+num(L.range30[1])}
+  if(L.range90){$('lo90').textContent='termurah '+num(L.range90[0]);$('hi90').textContent='termahal '+num(L.range90[1])}
+  $('p30').textContent='lebih mahal dari '+L.pct30+'% waktu';$('p90').textContent='lebih mahal dari '+L.pct90+'% waktu';
   ['amt','fee','wd'].forEach(k=>{$(k).value=store.get('rc_'+k,$(k).value);$(k).oninput=()=>{store.set('rc_'+k,$(k).value);calc()}});
   calc();draw();
 }
@@ -171,7 +173,7 @@ function calc(){
   const aw=a>=b,d=Math.abs(a/b-1)*100;
   $('rA').classList.toggle('win',aw);$('rB').classList.toggle('win',!aw);
   $('verdict').className='verdict'+(aw?'':' b');
-  $('verdict').textContent=(aw?'Jalur A (IDR)':'Jalur B (USD Wing)')+' lebih untung '+num(d,2)+'% · selisih '+rp(Math.abs(a-b));
+  $('verdict').textContent=(aw?'Jalur A (IDR)':'Jalur B (P2P USD)')+' lebih untung '+num(d,2)+'% · selisih '+rp(Math.abs(a-b));
   const min=Math.ceil(wd/(0.005*bid));
   $('minamt').textContent=wd?'Biaya tarik '+rp(wd)+' baru di bawah 0,5% kalau menukar minimal ±'+min+' USDT sekali tarik.':'';
 }

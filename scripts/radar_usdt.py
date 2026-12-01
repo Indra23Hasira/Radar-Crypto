@@ -2,7 +2,7 @@
 """Radar USDT — ambil data per jam, hitung zona & jalur tukar, kirim alert Telegram.
 
 Dijalankan GitHub Actions tiap jam. Menulis:
-  data/usdt_history.json  — riwayat per jam (USDT/IDR Indodax, USD/IDR, P2P Wing)
+  data/usdt_history.json  — riwayat per jam (USDT/IDR Indodax, USD/IDR, P2P USD)
   data/usdt_daily.json    — riwayat harian ~1 tahun (untuk persentil 90 hari & grafik)
   data/latest.json        — ringkasan terbaru untuk halaman
   data/alert_state.json   — status alert supaya Telegram tidak spam
@@ -254,7 +254,7 @@ def main():
     if pct90 is not None and pct90 >= 80:
         zone, zone_txt = "ATAS", "Harga USDT/IDR tinggi — waktu bagus tukar sebagian ke IDR"
     elif pct90 is not None and pct90 <= 20:
-        zone, zone_txt = "BAWAH", "Harga USDT/IDR rendah — tahan, atau simpan sebagai USD (Wing)"
+        zone, zone_txt = "BAWAH", "Harga USDT/IDR rendah — tahan, atau simpan sebagai USD"
     else:
         zone, zone_txt = "TENGAH", "Harga normal — tidak ada keharusan tukar sekarang"
 
@@ -279,11 +279,11 @@ def main():
     msgs = []
     rtxt = ""
     if "b_idr" in route:
-        win = "Jalur A (jual ke IDR di Tokocrypto)" if route["best"] == "A" else "Jalur B (P2P ke USD Wing)"
+        win = "Jalur A (jual ke IDR di Tokocrypto)" if route["best"] == "A" else "Jalur B (P2P ke USD)"
         rtxt = (f"\n{REF_AMOUNT} USDT → A: {fmt_rp(route['a_idr'])} bersih · B: ${route['b_usd']} "
                 f"(≈{fmt_rp(route['b_idr'])})\nLebih untung: <b>{win}</b> ({abs(route['diff_pct'])}%)")
     head = (f"USDT/IDR {bid:,.0f} · USD/IDR {usdidr:,.0f} · premium {prem:+.2f}%"
-            f" · persentil 90h {pct90}").replace(",", ".")
+            f" · lebih mahal dari {pct90}% waktu (3 bln)").replace(",", ".")
 
     if pct90 is not None and pct90 >= 85 and not st["zone_atas"]:
         st["zone_atas"] = True
