@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Crypto — USDT & BTC</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+<style>
+:root{--bg:#0f1216;--card:#171b21;--line:#262c35;--txt:#e7ebf0;--mut:#8b95a3;--grn:#3ecf8e;--red:#f26d6d;--amb:#f0b847;--blu:#5aa9ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1{font-size:20px;margin:0}
+.upd{color:var(--mut);font-size:12px}
+.tabs{display:flex;gap:6px;margin:10px 0 16px}
+.tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mut);text-decoration:none;font-size:14px;background:none;cursor:pointer}
+.tab.on{background:var(--txt);color:var(--bg);border-color:var(--txt);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.zone{border-left:5px solid var(--mut)}
+.zone.ATAS{border-left-color:var(--grn)}.zone.BAWAH{border-left-color:var(--blu)}.zone.TENGAH{border-left-color:var(--amb)}
+.zlbl{font-size:12px;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.zname{font-size:22px;font-weight:700;margin:2px 0 4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{color:var(--mut);font-size:12px}
+.v{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+.s{color:var(--mut);font-size:12px}
+.bar{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blu),var(--amb),var(--grn));margin:8px 0 4px}
+.bar i{position:absolute;top:-4px;width:4px;height:16px;background:var(--txt);border-radius:2px;transform:translateX(-50%)}
+.row{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+input{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+.inputs{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.route{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.route.win .rv{color:var(--grn)}
+.rv{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.verdict{margin-top:8px;padding:10px;border-radius:10px;background:#1f2a22;color:var(--grn);font-weight:600}
+.verdict.b{background:#1d2633;color:var(--blu)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:8px}
+.seg button{background:none;border:0;color:var(--mut);padding:6px 12px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--line);color:var(--txt)}
+canvas{width:100%;display:block}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}
+.leg b{display:inline-block;width:10px;height:3px;vertical-align:middle;margin-right:5px}
+.note{font-size:13px;color:var(--mut)}
+.note li{margin-bottom:6px}
+.err{color:var(--red)}
+a{color:var(--blu)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📡 Radar Crypto</h1>
+    <div class="upd" id="upd">memuat…</div>
+  </header>
+  <div class="tabs">
+    <button class="tab on">USDT</button>
+    <a class="tab" href="https://claude.ai/artifact/As5BfkB7LprqMRDmwpMDE6" target="_blank" rel="noopener">BTC ↗</a>
+  </div>
+
+  <div id="app">
+    <div class="card zone" id="zone">
+      <div class="zlbl">Zona USDT/IDR (90 hari)</div>
+      <div class="zname" id="zname">–</div>
+      <div id="ztxt" class="s"></div>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <div><div class="k">USDT/IDR (Indodax, harga jual)</div><div class="v" id="bid">–</div><div class="s" id="hl">–</div></div>
+        <div><div class="k">USD/IDR pasar</div><div class="v" id="fx">–</div><div class="s" id="fxsrc">–</div></div>
+        <div><div class="k">Premium lokal</div><div class="v" id="prem">–</div><div class="s" id="premp">–</div></div>
+        <div><div class="k">P2P Binance → USD Wing</div><div class="v" id="p2p">–</div><div class="s" id="p2pn">–</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Posisi harga sekarang</h2>
+      <div class="k">vs 30 hari terakhir</div>
+      <div class="bar"><i id="m30"></i></div>
+      <div class="row"><span id="lo30">–</span><span id="p30">–</span><span id="hi30">–</span></div>
+      <div class="k" style="margin-top:12px">vs 90 hari terakhir</div>
+      <div class="bar"><i id="m90"></i></div>
+      <div class="row"><span id="lo90">–</span><span id="p90">–</span><span id="hi90">–</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Kalkulator: jalur mana yang lebih untung?</h2>
+      <div class="inputs">
+        <div><label>Jumlah USDT</label><input id="amt" type="number" inputmode="decimal" value="200"></div>
+        <div><label>Fee jual (%)</label><input id="fee" type="number" inputmode="decimal" step="0.01" value="0.2"></div>
+        <div><label>Biaya tarik (Rp)</label><input id="wd" type="number" inputmode="numeric" value="10000"></div>
+      </div>
+      <div class="route" id="rA"><div><b>A</b> · Jual ke IDR (Tokocrypto)<div class="s">harga Indodax sebagai acuan</div></div><div class="rv" id="vA">–</div></div>
+      <div class="route" id="rB"><div><b>B</b> · P2P ke USD Wing<div class="s">dinilai ke rupiah dengan kurs pasar</div></div><div class="rv" id="vB">–</div></div>
+      <div class="verdict" id="verdict">–</div>
+      <div class="s" id="minamt" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Grafik</h2>
+      <div class="seg"><button data-r="30" class="on">30 hari (per jam)</button><button data-r="365">1 tahun (harian)</button></div>
+      <canvas id="c1" height="220"></canvas>
+      <div class="leg"><span><b style="background:var(--grn)"></b>USDT/IDR</span><span><b style="background:var(--blu)"></b>USD/IDR</span></div>
+      <div class="k" style="margin-top:14px">Premium lokal (%) = USDT/IDR ÷ USD/IDR − 1</div>
+      <canvas id="c2" height="120"></canvas>
+    </div>
+
+    <div class="card note">
+      <h2>Cara baca</h2>
+      <ul>
+        <li><b>Zona ATAS</b> (harga lebih tinggi dari ≥80% hari dalam 90 hari): waktu bagus tukar <i>sebagian</i> ke IDR. <b>BAWAH</b>: tahan, atau pilih jalur USD Wing.</li>
+        <li><b>Premium lokal</b> naik kalau pasar crypto ramai (USDT di Indonesia jadi lebih mahal dari dolar resmi). Premium tinggi biasanya cepat turun lagi — kalau mau jual ke IDR, momen premium tinggi yang paling menguntungkan.</li>
+        <li><b>Jalur B</b>: harga P2P bisa di atas $1 per USDT. Nilainya dibandingkan ke rupiah supaya setara dengan jalur A.</li>
+        <li>Data diperbarui otomatis tiap jam. Alert Telegram dikirim saat masuk zona atas, saat premium ≥1,5%, dan ringkasan tiap Senin.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const rp=x=>'Rp'+Math.round(x).toLocaleString('id-ID');
+const num=(x,d=0)=>Number(x).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+let L=null,H=[],D=[],range=30;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+async function load(){
+  const bust='?t='+Date.now();
+  try{
+    [L,H,D]=await Promise.all(['latest','usdt_history','usdt_daily'].map(n=>fetch('data/'+n+'.json'+bust).then(r=>{if(!r.ok)throw new Error(n);return r.json()})));
+  }catch(e){$('upd').innerHTML='<span class="err">gagal memuat data</span>';return}
+  render();
+}
+
+function mark(id,p){$(id).style.left=Math.max(0,Math.min(100,p??50))+'%'}
+
+function render(){
+  $('upd').textContent='update '+L.updated_wib;
+  $('zone').className='card zone '+L.zone;
+  $('zname').textContent=L.zone;
+  $('ztxt').textContent=L.zone_txt;
+  const t=L.indodax;
+  $('bid').textContent=num(t.bid);
+  $('hl').textContent='24j: '+num(t.low24)+' – '+num(t.high24);
+  $('fx').textContent=num(L.usdidr);
+  $('fxsrc').textContent='sumber: '+L.usdidr_src;
+  $('prem').textContent=(L.premium_pct>=0?'+':'')+num(L.premium_pct,2)+'%';
+  $('prem').style.color=L.premium_pct>=1.5?'var(--grn)':'';
+  $('premp').textContent=L.premium_pct90!=null?'persentil 90h: '+L.premium_pct90:'';
+  if(L.p2p_wing){$('p2p').textContent='$'+num(L.p2p_wing.typical,3);$('p2pn').textContent='terbaik $'+num(L.p2p_wing.best,3)+' · '+L.p2p_wing.n+' iklan'}
+  else{$('p2p').textContent='–';$('p2pn').textContent='data P2P tidak tersedia'}
+  mark('m30',L.pct30);mark('m90',L.pct90);
+  if(L.range30){$('lo30').textContent=num(L.range30[0]);$('hi30').textContent=num(L.range30[1])}
+  if(L.range90){$('lo90').textContent=num(L.range90[0]);$('hi90').textContent=num(L.range90[1])}
+  $('p30').textContent='persentil '+L.pct30;$('p90').textContent='persentil '+L.pct90;
+  ['amt','fee','wd'].forEach(k=>{$(k).value=store.get('rc_'+k,$(k).value);$(k).oninput=()=>{store.set('rc_'+k,$(k).value);calc()}});
+  calc();draw();
+}
+
+function calc(){
+  const amt=+$('amt').value||0,fee=(+$('fee').value||0)/100,wd=+$('wd').value||0;
+  const bid=L.indodax.bid,fx=L.usdidr,p=L.p2p_wing&&L.p2p_wing.typical;
+  const a=amt*bid*(1-fee)-wd;
+  $('vA').innerHTML=rp(a)+'<div class="s">bersih setelah fee & tarik</div>';
+  if(!p){$('vB').textContent='–';$('verdict').textContent='Data P2P belum ada';return}
+  const usd=amt*p,b=usd*fx;
+  $('vB').innerHTML='$'+num(usd,2)+'<div class="s">≈ '+rp(b)+'</div>';
+  const aw=a>=b,d=Math.abs(a/b-1)*100;
+  $('rA').classList.toggle('win',aw);$('rB').classList.toggle('win',!aw);
+  $('verdict').className='verdict'+(aw?'':' b');
+  $('verdict').textContent=(aw?'Jalur A (IDR)':'Jalur B (USD Wing)')+' lebih untung '+num(d,2)+'% · selisih '+rp(Math.abs(a-b));
+  const min=Math.ceil(wd/(0.005*bid));
+  $('minamt').textContent=wd?'Biaya tarik '+rp(wd)+' baru di bawah 0,5% kalau menukar minimal ±'+min+' USDT sekali tarik.':'';
+}
+
+function series(){
+  if(range===30){const c=H.length?H[H.length-1].t-30*86400:0;return H.filter(r=>r.t>=c).map(r=>({t:r.t,a:r.bid,b:r.usdidr}))}
+  const c=D.length?D[D.length-1].t-365*86400:0;return D.filter(r=>r.t>=c).map(r=>({t:r.t,a:r.usdt,b:r.usdidr}));
+}
+
+function plot(cv,lines,opt={}){
+  const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=+cv.getAttribute('height');
+  cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';
+  const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,w,h);
+  const pts=lines.flatMap(l=>l.data.filter(p=>p.y!=null));if(!pts.length)return;
+  let lo=Math.min(...pts.map(p=>p.y)),hi=Math.max(...pts.map(p=>p.y));
+  if(opt.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}
+  const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+  const t0=Math.min(...pts.map(p=>p.x)),t1=Math.max(...pts.map(p=>p.x));
+  const L_=44,R=6,T=6,B=18,X=x=>L_+(x-t0)/(t1-t0||1)*(w-L_-R),Y=y=>T+(hi-y)/(hi-lo)*(h-T-B);
+  g.font='10px sans-serif';g.fillStyle='#8b95a3';g.strokeStyle='#262c35';g.lineWidth=1;
+  for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3,y=Y(v);g.beginPath();g.moveTo(L_,y);g.lineTo(w-R,y);g.stroke();g.fillText(opt.pct?v.toFixed(1)+'%':Math.round(v).toLocaleString('id-ID'),2,y+3)}
+  if(opt.zero){g.strokeStyle='#4a5260';g.beginPath();g.moveTo(L_,Y(0));g.lineTo(w-R,Y(0));g.stroke()}
+  [t0,(t0+t1)/2,t1].forEach((t,i)=>{const d=new Date(t*1000),s=d.toLocaleDateString('id-ID',{day:'numeric',month:'short'});g.fillText(s,Math.min(X(t)-(i?20:0),w-44),h-4)});
+  lines.forEach(l=>{g.strokeStyle=l.color;g.lineWidth=1.6;g.beginPath();let s=false;l.data.forEach(p=>{if(p.y==null){s=false;return}const x=X(p.x),y=Y(p.y);s?g.lineTo(x,y):g.moveTo(x,y);s=true});g.stroke()});
+}
+
+function draw(){
+  const s=series(),css=getComputedStyle(document.documentElement);
+  plot($('c1'),[{color:css.getPropertyValue('--grn'),data:s.map(r=>({x:r.t,y:r.a}))},{color:css.getPropertyValue('--blu'),data:s.map(r=>({x:r.t,y:r.b}))}]);
+  plot($('c2'),[{color:css.getPropertyValue('--amb'),data:s.map(r=>({x:r.t,y:r.b?(r.a/r.b-1)*100:null}))}],{pct:true,zero:true});
+}
+
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');range=+b.dataset.r;draw()});
+window.addEventListener('resize',()=>L&&draw());
+load();
+</script>
+</body>
+</html>
