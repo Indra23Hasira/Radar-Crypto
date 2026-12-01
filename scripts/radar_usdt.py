@@ -21,7 +21,7 @@ DATA = os.path.join(ROOT, "data")
 UA = {"User-Agent": "Mozilla/5.0 (radar-crypto)"}
 
 REF_AMOUNT = 200          # USDT, contoh hitungan di ringkasan/Telegram
-FEE_A = 0.002             # perkiraan fee jual Tokocrypto (0,2%) — bisa diubah di halaman
+FEE_A = 0.00211           # fee jual Tokocrypto (0,211%, dicek Indra 1 Des 2026)
 WITHDRAW_IDR = 10_000     # biaya tarik rupiah Tokocrypto
 HOURLY_KEEP_DAYS = 120
 WIB = timezone(timedelta(hours=7))
