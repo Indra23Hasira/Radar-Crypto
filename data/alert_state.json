@@ -1,1 +1,5 @@
-{"zone_atas": false, "last_prem_alert": 0, "last_weekly": ""}
+{
+ "zone_atas": true,
+ "last_prem_alert": 0,
+ "last_weekly": ""
+}
