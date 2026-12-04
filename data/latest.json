@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-04T09:55:58+00:00",
- "updated_wib": "04 Dec 2026 16:55 WIB",
+ "updated": "2026-12-04T18:59:24+00:00",
+ "updated_wib": "05 Dec 2026 01:59 WIB",
  "indodax": {
   "bid": 18474.0,
-  "ask": 18476.0,
+  "ask": 18475.0,
   "last": 18475.0,
-  "high24": 18596.0,
-  "low24": 18424.0
+  "high24": 18520.0,
+  "low24": 18423.0
  },
  "usdidr": 18400.0,
  "usdidr_src": "yahoo",
  "p2p_wing": {
-  "best": 1.007,
-  "typical": 1.007,
+  "best": 1.003,
+  "typical": 1.003,
   "n": 13
  },
  "premium_pct": 0.402,
@@ -32,10 +32,10 @@
  "route_ref": {
   "amount": 200,
   "a_idr": 3677004,
-  "b_usd": 201.4,
-  "b_idr": 3705760,
+  "b_usd": 200.6,
+  "b_idr": 3691040,
   "best": "B",
-  "diff_pct": -0.78
+  "diff_pct": -0.38
  },
  "fee_a": 0.00211,
  "withdraw_idr": 10000,
