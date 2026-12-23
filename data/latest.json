@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-22T21:54:19+00:00",
- "updated_wib": "23 Dec 2026 04:54 WIB",
+ "updated": "2026-12-23T02:14:23+00:00",
+ "updated_wib": "23 Dec 2026 09:14 WIB",
  "indodax": {
-  "bid": 18432.0,
-  "ask": 18433.0,
-  "last": 18433.0,
+  "bid": 18443.0,
+  "ask": 18444.0,
+  "last": 18443.0,
   "high24": 18500.0,
-  "low24": 18410.0
+  "low24": 18430.0
  },
  "usdidr": 18440.0,
  "usdidr_src": "yahoo",
  "p2p_wing": {
-  "best": 1.001,
-  "typical": 1.0,
-  "n": 8
+  "best": 1.004,
+  "typical": 1.003,
+  "n": 13
  },
- "premium_pct": -0.043,
- "pct30": 46,
- "pct90": 74,
- "premium_pct90": 39,
+ "premium_pct": 0.016,
+ "pct30": 53,
+ "pct90": 77,
+ "premium_pct90": 44,
  "range30": [
   18271.0,
   19012.0
@@ -31,13 +31,13 @@
  "zone_txt": "Harga normal — tidak ada keharusan tukar sekarang",
  "route_ref": {
   "amount": 200,
-  "a_idr": 3668622,
-  "b_usd": 200.0,
-  "b_idr": 3688000,
+  "a_idr": 3670817,
+  "b_usd": 200.6,
+  "b_idr": 3699064,
   "best": "B",
-  "diff_pct": -0.53
+  "diff_pct": -0.76
  },
  "fee_a": 0.00211,
  "withdraw_idr": 10000,
- "min_amount_fee05": 109
+ "min_amount_fee05": 108
 }
