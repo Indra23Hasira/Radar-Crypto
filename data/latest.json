@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-28T07:59:39+00:00",
- "updated_wib": "28 Dec 2026 14:59 WIB",
+ "updated": "2026-12-28T18:56:09+00:00",
+ "updated_wib": "29 Dec 2026 01:56 WIB",
  "indodax": {
-  "bid": 18489.0,
-  "ask": 18490.0,
-  "last": 18489.0,
-  "high24": 18512.0,
+  "bid": 18496.0,
+  "ask": 18497.0,
+  "last": 18496.0,
+  "high24": 18510.0,
   "low24": 18466.0
  },
- "usdidr": 18450.0,
+ "usdidr": 18458.0,
  "usdidr_src": "yahoo",
  "p2p_wing": {
-  "best": 1.001,
-  "typical": 1.001,
-  "n": 15
+  "best": 1.002,
+  "typical": 1.002,
+  "n": 18
  },
- "premium_pct": 0.211,
+ "premium_pct": 0.206,
  "pct30": 84,
- "pct90": 92,
+ "pct90": 93,
  "premium_pct90": 58,
  "range30": [
   18378.0,
@@ -31,11 +31,11 @@
  "zone_txt": "Harga USDT/IDR tinggi — waktu bagus tukar sebagian ke IDR",
  "route_ref": {
   "amount": 200,
-  "a_idr": 3679998,
-  "b_usd": 200.2,
-  "b_idr": 3693690,
+  "a_idr": 3681395,
+  "b_usd": 200.4,
+  "b_idr": 3698983,
   "best": "B",
-  "diff_pct": -0.37
+  "diff_pct": -0.48
  },
  "fee_a": 0.00211,
  "withdraw_idr": 10000,
